@@ -20,7 +20,6 @@ class Dealer {
         return drawnCard
     }
 
-    // uses implicit 'it' in lambda
     fun playerTotal(): Int {
         var total = 0
         hand.forEach {
@@ -57,7 +56,6 @@ class Player {
     fun getCard(): String {
         val drawnCard = cards.random()
 
-        // Example: scope function + lambda with receiver
         hand.apply { add(drawnCard) }
 
         return drawnCard
@@ -84,7 +82,6 @@ class Game(val dealer: Dealer, val player: Player) {
     var playerBet = 0
     var progress = 0
 
-    // Higher-order function + function type + returning value from lambda
     fun modifyBet(operation: (Int) -> Int) {
         playerBet = operation(playerBet)
     }
@@ -134,8 +131,7 @@ class Game(val dealer: Dealer, val player: Player) {
             }
         }
 
-        // Trailing lambda + implicit `it`
-        modifyBet { it } // does nothing, but shows required concept
+        modifyBet { it }
     }
 
     fun main() {
